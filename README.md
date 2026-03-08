@@ -33,6 +33,7 @@ The browser isn't running a game. It IS the ship's computer.
 - [Art Direction](docs/ART.md) — Visual identity, OS design, camera aesthetics
 - [Economy Design](docs/ECONOMY.md) — Markets, trade, station economics
 - [Robot Crew Systems](docs/CREW.md) — Robot types, quirks, lifecycle
+- [Procedural World & Story Engine](docs/PROCEDURAL.md) — AI-generated content, absurd scenarios, living galaxy
 
 ## The Boot Sequence
 

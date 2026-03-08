@@ -160,17 +160,19 @@ The client compositor turns this into a layered frame. The server doesn't know o
 - Kept lightweight — multiple cameras may be compositing simultaneously
 
 ### Post-Processing Pipeline
+Camera quality is NOT fixed at "grainy CCTV." Starter ship cameras are decent. Quality is a progression system — see [PROCEDURAL.md](PROCEDURAL.md) for camera tech levels.
+
 ```
 Raw composite
     │
-    ├─ Resolution reduction (downsample to "camera quality")
+    ├─ Resolution scaling (based on camera tech level)
     ├─ Colour grading (per camera type: standard, night vision, thermal)
-    ├─ Scanline overlay (horizontal lines, subtle)
-    ├─ Noise layer (film grain, intensity varies with lighting)
+    ├─ Noise layer (intensity based on camera level + lighting conditions)
+    ├─ Scanline overlay (subtle, reduced at higher tech levels)
     ├─ Vignette (darkened corners)
-    ├─ Chromatic aberration (subtle, increases with camera damage)
-    ├─ Frame rate reduction (optional: drop to 15fps for authenticity)
-    └─ Glitch frames (rare, random — feels like real interference)
+    ├─ Chromatic aberration (increases with camera damage)
+    ├─ Glitch frames (damage-related, not constant)
+    └─ Enhancement overlays (higher tech: motion tracking, target ID, thermal)
 ```
 
 ## Personality System
