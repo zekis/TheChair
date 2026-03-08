@@ -28,6 +28,7 @@ The browser isn't running a game. It IS the ship's computer.
 
 - [Game Design Document](docs/GDD.md) — Complete game design
 - [Technical Architecture](docs/ARCHITECTURE.md) — How to build it
+- [Multiplayer Design](docs/MULTIPLAYER.md) — Multi-seat crew, shared ships, fleet play
 - [Art Direction](docs/ART.md) — Visual identity, OS design, camera aesthetics
 - [Economy Design](docs/ECONOMY.md) — Markets, trade, station economics
 - [Robot Crew Systems](docs/CREW.md) — Robot types, quirks, lifecycle
