@@ -1,145 +1,204 @@
 # The Chair — Art Direction
 
-## Visual Identity
+## The Core Principle
 
-**Look:** Clean sci-fi industrial. Not grimy cyberpunk, not sterile Apple. Think *The Expanse* meets *Firefly* — functional, lived-in, believable.
+**You're looking at an operating system, not a game world.**
 
-**Keyword mood board:**
-- Modular
-- Functional
-- Warm lighting in cold space
-- Visible engineering (pipes, conduits, panels)
-- Human touches (photos, plants, graffiti)
-- Scale contrast (tiny humans, massive structures)
+Every visual element must feel like it belongs on a ship's terminal. Nothing should look like a "game UI" — it should look like software built by engineers for operators.
 
-## Colour Palette
+## Visual References
 
-### Station Interiors
-- **Base:** Warm greys, off-whites, brushed metal
-- **Accents:** Amber warning lights, blue status indicators, green life support
-- **Habitation:** Warmer tones — wood textures, soft lighting, colour from personal items
-- **Industry:** Cooler tones — steel blue, hazard yellow, utilitarian
-- **Command:** Deep blues and blacks with holographic overlays
+### The OS
+- **Sci-fi terminals:** Alien (1979 Nostromo), Moon (2009), Oblivion (2013)
+- **Real systems:** NASA mission control, submarine sonar displays, industrial SCADA
+- **Hacker aesthetic:** Mr. Robot terminals, Watch Dogs interfaces
+- **Desktop metaphor:** Early Linux window managers (functional, no chrome)
 
-### Space Exteriors  
-- **Deep space:** True black with subtle nebula colour
-- **Station hulls:** Light grey/white (visible against space)
-- **Module accents:** Colour-coded by type (blue = habitation, orange = industry, etc.)
-- **Lighting:** Harsh directional sunlight, warm interior glow through windows
+### The Camera Feeds
+- **Security cameras:** Grainy, fixed angle, timestamp overlay
+- **Mars rovers:** Lo-fi, compressed, delayed, precious
+- **Deep sea ROV:** Dark, spotlight-lit, mysterious
+- **ISS feeds:** Real but mundane — space is routine until it isn't
 
-### UI
-- Dark theme primary (space context)
-- High contrast text
-- Accent colours match station module colours
-- Minimal, information-dense (Eve Online influence)
-- Customisable themes (monetisation)
+## OS Visual Language
 
-## Camera & Perspective
+### Typography
+- **Primary:** Monospace (JetBrains Mono, IBM Plex Mono, Fira Code)
+- **Secondary:** Clean sans-serif for headings (Inter, IBM Plex Sans)
+- **Data:** Tabular figures, tight kerning
+- **Size:** Small by default — information density matters
 
-### Zoom Levels (seamless transition)
-1. **Galaxy Map** — 2D/2.5D star map, stylised, faction colours
-2. **Sector View** — 3D space, stars/planets/stations as objects
-3. **Station Exterior** — Full 3D, free orbit camera, module detail
-4. **Station Interior** — Isometric or free camera, room-level detail
-5. **Crew Focus** — Close camera on individual crew (for events/conversations)
+### Colour Palette
 
-### Camera Feel
-- Smooth transitions between zoom levels
-- Gentle camera drift in exterior view (alive feeling)
-- Interior camera follows crew when selected
-- Cinematic mode for screenshots/sharing
+**Base (Dark Theme)**
+```
+Background:     #0a0e14  (near black, slight blue)
+Surface:        #131820  (panel backgrounds)
+Border:         #1e2530  (subtle dividers)
+Text Primary:   #c5cdd8  (off-white, easy on eyes)
+Text Secondary: #5c6773  (muted, labels)
+```
 
-## Station Aesthetic
+**Accent Colours (System Status)**
+```
+Nominal:    #7fd962  (green — systems normal)
+Warning:    #e6b450  (amber — attention needed)
+Critical:   #f07178  (red — immediate action)
+Info:       #39bae6  (blue — informational)
+Comms:      #c79bf2  (purple — messages/social)
+```
 
-### Module Design Language
-- All modules share a common connection system (standardised docking)
-- Exterior: hull panels, viewport windows, docking ports, antenna arrays
-- Interior: each module type has a distinct feel
-  - **Command** — holographic displays, The Chair (central), status boards
-  - **Quarters** — bunks/private rooms, personal items, warm light
-  - **Mess Hall** — communal tables, kitchen visible, menu board
-  - **Engineering** — exposed pipes, tool racks, sparks, warning signs
-  - **Lab** — clean, bright, specimen containers, data screens
-  - **Market** — cargo containers, trading terminals, bustling NPCs
-  - **Docking Bay** — massive doors, ship cradles, loading equipment
+**Camera Feeds**
+```
+Camera overlay:  #00ff41 20% opacity  (green scanline tint)
+Timestamp:       #00ff41  (classic CCTV green)
+Static:          White noise pattern
+Night vision:    Green monochrome
+Thermal:         Blue → Yellow → Red gradient
+```
 
-### Station Growth Visual
-- Small station: compact, few modules, intimate
-- Medium station: sprawling, corridors connecting clusters
-- Large station: impressive, city-like, multiple spires/arms
-- Stations should look unique based on player choices (not cookie-cutter)
+### Panel Design
+- Thin title bars with app name and status indicators
+- No decorative elements — every pixel conveys information
+- Subtle borders, no drop shadows (flat, functional)
+- Scrollable content areas with minimal scrollbar
+- Tab groups for related panels
+- Blinking indicators for alerts (not animated — just blink)
 
-## Crew Visual
+### Icons
+- Minimal, geometric, monoline
+- Consistent stroke weight
+- No colour in icons (colour is reserved for status)
+- Small — 14-16px in most contexts
 
-### Character Design
-- Semi-realistic, slightly stylised (avoids uncanny valley)
-- Diverse ethnicities, body types, ages
-- Jumpsuit base uniform with role-based colours
-- Personal customisation (hair, accessories, patches)
-- Visible equipment based on assignment (tools, weapons, lab coats)
+## Camera Feed Aesthetics
 
-### Animation
-- Idle animations vary by personality (anxious fidgets, social chats, etc.)
-- Work animations per task type
-- Social animations (talking, laughing, arguing)
-- Emergency animations (running, panicking, heroic actions)
+### Internal Cameras
+- **Resolution:** Deliberately low (480p feel, even if rendered higher)
+- **Post-processing:** Scanlines, subtle noise, slight vignette
+- **Colour:** Slightly desaturated, cool cast
+- **Overlay:** Camera ID, timestamp, module name, recording indicator
+- **Lighting:** Room lighting — fluorescent, warm in habitation, harsh in engineering
+- **Frame rate:** Slightly reduced (15-20fps feel, even if rendering 60)
+- **Glitches:** Occasional frame skip, colour aberration near damage
 
-### Emotional State
-- Visible mood indicators (subtle — posture, facial expression)
-- Happy crew: upright, chatting, smiling
-- Stressed crew: hunched, rushing, frowning
-- Critical: arguing, sitting alone, refusing to work
+### External Cameras
+- **Resolution:** Better than internal (ship invested in external sensors)
+- **Post-processing:** Lens flare from stars, subtle bloom
+- **Colour:** Deep blacks, high contrast (space)
+- **Overlay:** Bearing, distance markers, ship ID on contacts
+- **Special:** Docking camera has alignment grid overlay
+- **Probe cameras:** Wireframe/scanner aesthetic, data-heavy overlay
 
-## Space Environment
+### Camera Damage
+- Cracked lens effect (radial distortion)
+- Colour channel separation
+- Increasing static and noise
+- Complete blackout (camera destroyed)
+- IR fallback mode (if available)
 
-### Backgrounds
-- Procedural nebulae and star fields
-- Each sector has a distinct colour palette
-- Planets visible in background (gas giants, rocky worlds, ice planets)
-- Asteroid fields as visible hazards
-- Wormholes as dramatic visual events
+## Ship Schematic View (Engineering)
 
-### Lighting
-- Dynamic lighting from local star(s)
-- Station interior lighting — warm, directional, atmospheric
-- Emergency lighting (red) during crises
-- Exterior: harsh shadows, no atmosphere, realistic space lighting
+- **Blueprint style** — dark background, light linework
+- **Cross-section** view of ship layout
+- Modules colour-coded by type
+- Animated indicators for: power flow, atmosphere, damage
+- Click a module → details panel opens
+- Pulsing highlights for alerts
+- Construction progress shown as partial outlines
 
-## UI Design
+## Star Charts (Navigation)
 
-### Principles
-- **Information density** — respect the player's intelligence
-- **Contextual** — show relevant info based on current focus
-- **Layered** — overview first, drill down for detail
-- **Consistent** — same patterns throughout
-- **Accessible** — colour-blind modes, scalable text
+- **Dark background** with subtle grid
+- Stars as small dots, colour-coded by type
+- Known sectors: solid borders, named
+- Unknown sectors: dashed borders, "UNCHARTED"
+- Current position: pulsing marker
+- Route: dotted line with waypoints
+- Fuel range: circle overlay
+- Nearby contacts: small icons with distance
 
-### Key UI Elements
-- **Status bar** — station vitals always visible (power, O2, crew, credits)
-- **Module panel** — details when selecting a module
-- **Crew panel** — needs/skills/relationships when selecting crew
-- **Market window** — order book, price charts, trade history
-- **Build mode** — module palette, placement preview, connection validation
-- **Notifications** — event toasts, priority queue
+## Market Terminal
 
-## Sound Design (Future)
+- **Order book:** bid/ask columns, depth chart
+- **Price chart:** candlestick or line, multiple timeframes
+- **Cargo manifest:** list view with quantities and values
+- **Trade history:** timestamped transaction log
+- Looks like a Bloomberg terminal, not a game shop
+
+## Audio Design (Critical for Immersion)
 
 ### Ambient
-- Station hum (constant, varies by section)
-- Space silence (exterior)
-- Crew chatter (proximity-based, habitation areas)
-- Machinery (industry areas)
-- Alarms (escalating severity)
+- Constant low ship hum (changes with power level)
+- Air circulation whisper
+- Distant mechanical sounds (robots working)
+- Subtle electrical crackle near damaged systems
+
+### Alerts
+- Tiered alert sounds (info beep → warning tone → critical klaxon)
+- Each system has a distinct alert character
+- Comms: soft ping for messages, urgent pulse for distress
+- Critical: low, ominous alarm — not annoying, but you CANNOT ignore it
+
+### Camera Audio
+- Each camera feed has diegetic audio from that room
+- Engine room: mechanical, loud
+- Habitation: quiet hum
+- Cargo bay: echoing, metallic
+- External: silence (space), occasional hull stress creaks
+- Damaged areas: sparking, hissing, alarms
 
 ### Music
-- Ambient electronic/orchestral
-- Dynamic — intensity matches station state
-- Different moods per zoom level (grand at galaxy, intimate at crew level)
+- Minimal to none during normal operations (the ship sounds ARE the soundtrack)
+- Subtle ambient synth during exploration (wonder, mystery)
+- Tension building during combat/emergencies
+- Silence is used deliberately
+
+## Boot Sequence
+
+When you log in, the game doesn't load — **the ship boots up:**
+
+```
+> INITIALIZING SHIP OS v4.2.1
+> REACTOR ONLINE ............. OK
+> LIFE SUPPORT ............... OK  
+> NAV COMPUTER ............... OK
+> COMM ARRAY ................. OK
+> CAMERA SYSTEM .............. 7/8 ONLINE (CAM-04 OFFLINE)
+> CARGO MANIFEST ............. LOADED
+> CREW STATUS ................ 4 ACTIVE, 1 CHARGING
+> HULL INTEGRITY ............. 94%
+> FUEL ...................... 67%
+> 
+> WELCOME BACK, COMMANDER.
+> SHIP LOG: 3 NEW ENTRIES SINCE LAST SESSION
+> COMMS: 2 UNREAD MESSAGES
+> ALERT: MINOR HULL DAMAGE DETECTED (SECTION 4)
+>
+> [ENTER OS]
+```
+
+This IS the loading screen. It's world-building, it's status update, it's immersion.
+
+## Monetisation Visuals
+
+### OS Themes (Premium)
+- **Military:** Olive/khaki palette, stencil fonts, NATO-style
+- **Corporate:** Clean white, Helvetica, minimal (think Apple in space)
+- **Retro:** Amber CRT, phosphor glow, 70s sci-fi
+- **Cyberpunk:** Neon accents, glitch effects, kanji subtitles
+- **Stealth:** Ultra-minimal, near-black, whisper-quiet alerts
+
+### Camera Filters (Premium)
+- Film grain intensity
+- Colour grading presets
+- Custom overlay graphics
+- Artistic filters (oil paint, sketch, noir)
 
 ## Open Questions
 
-- [ ] Art style specificity — how stylised vs realistic?
-- [ ] Crew character count on screen — performance vs visual fidelity
-- [ ] Module interior detail level — how detailed for browser performance?
-- [ ] Accessibility — what level of visual accessibility from day one?
-- [ ] User-generated content — player art/decals in stations?
+- [ ] How much 3D in camera feeds vs 2D/pre-rendered?
+- [ ] Sound budget — how much audio is feasible for browser?
+- [ ] Boot sequence length — atmospheric but can't be annoying on repeat
+- [ ] Custom OS themes — how much freedom for player creators?
+- [ ] Accessibility — how to make a terminal-based game accessible?

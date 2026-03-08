@@ -1,33 +1,51 @@
 # The Chair
 
-**Eve Online meets The Sims — in your browser.**
+**You open your browser. You log into a ship. You sit in The Chair.**
 
-A multiplayer space station management game where you build, explore, trade, and manage crew in a persistent universe. Browser-based with 3D graphics.
+A multiplayer space ship management game where you operate vessels remotely through an onboard OS. Your crew is robots. Your view is camera feeds. Your interface is the game.
 
-## Elevator Pitch
+No download. No 3D world to navigate. Just you, a terminal, and a ship somewhere in space.
 
-You sit in The Chair. You're the commander of a space station — a tiny outpost on the edge of known space. Your crew needs food, rest, purpose. Your station needs power, air, and income. The galaxy needs explorers, traders, and builders.
+## The Concept
 
-Start small. A handful of crew, a bare-bones station, a single docking bay. Grow into a thriving hub — or a pirate haven, or a research outpost, or a trade empire. Every station is player-owned. Every economy is player-driven. Every crew member has needs, skills, and opinions about your leadership.
+Imagine Eve Online's economy and exploration — but instead of flying your ship with a mouse cursor, you're logged into its operating system. You see the world through security cameras. You command robots through a crew management panel. You trade through a market terminal. You plot courses through a navigation chart.
 
-**The Sims** gave you people who feel alive. **Eve Online** gave you an economy that's real. **The Chair** puts both in your browser.
+The browser isn't running a game. It IS the ship's computer.
+
+**Eve Online × Duskers × FTL × NASA Mission Control**
 
 ## Core Pillars
 
-- **Station Building** — Modular 3D construction. Habitats, labs, refineries, docks. Your station is your canvas.
-- **Crew Management** — Individual crew with needs, skills, relationships, morale. They're not resources — they're people.
-- **Economy** — Player-driven markets. Mine, manufacture, trade, smuggle. Prices are real. Scarcity is real.
-- **Exploration** — Procedural galaxy. Send ships out. Discover sectors, anomalies, derelicts, opportunities.
-- **Multiplayer** — Persistent universe. Trade with other stations. Form alliances. Or don't.
-- **Browser-Based** — No downloads. 3D graphics via WebGL/WebGPU. Play anywhere.
+- **The OS IS The Game** — No traditional game view. Panels, terminals, camera feeds. Everything is diegetic.
+- **Robot Crew** — Not humans, not mindless drones. Robots that develop quirks through use. You'll get attached.
+- **Camera Feeds** — See your ship through lo-fi internal and external cameras. Grainy, real, tense.
+- **Player Economy** — Fully player-driven markets. Mine, manufacture, trade, smuggle.
+- **Exploration** — Send your ship into the unknown. Review scanner data. Watch cameras for anomalies.
+- **Multiplayer** — Persistent universe. Other commanders are a ping on your comms terminal.
+- **Browser-Based** — No downloads. Play anywhere. Mobile-friendly.
 
 ## Documentation
 
-- [Game Design Document](docs/GDD.md)
-- [Technical Architecture](docs/ARCHITECTURE.md)
-- [Art Direction](docs/ART.md)
-- [Economy Design](docs/ECONOMY.md)
-- [Crew Systems](docs/CREW.md)
+- [Game Design Document](docs/GDD.md) — Complete game design
+- [Technical Architecture](docs/ARCHITECTURE.md) — How to build it
+- [Art Direction](docs/ART.md) — Visual identity, OS design, camera aesthetics
+- [Economy Design](docs/ECONOMY.md) — Markets, trade, station economics
+- [Robot Crew Systems](docs/CREW.md) — Robot types, quirks, lifecycle
+
+## The Boot Sequence
+
+```
+> INITIALIZING SHIP OS v4.2.1
+> REACTOR ONLINE ............. OK
+> LIFE SUPPORT ............... OK
+> COMM ARRAY ................. OK
+> CAMERA SYSTEM .............. 7/8 ONLINE
+> CREW STATUS ................ 4 ACTIVE, 1 CHARGING
+> HULL INTEGRITY ............. 94%
+>
+> WELCOME BACK, COMMANDER.
+> [ENTER OS]
+```
 
 ## Status
 

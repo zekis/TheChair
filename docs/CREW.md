@@ -1,179 +1,197 @@
-# The Chair — Crew Systems Design
+# The Chair — Robot Crew Systems
 
 ## Philosophy
 
-Crew are not resources. They're people. They have bad days. They fall in love with the wrong person. They get homesick. They surprise you with brilliance. They quit at the worst possible time.
+They're robots. But they're YOUR robots.
 
-The Sims proved that simulating human needs creates emergent stories. We apply that to space.
+You named them. You watched them through cameras for months. You upgraded that one's firmware after it nearly got destroyed in the cargo bay incident. You know which one always takes the long way around to the engine room. You know which one charges faster than spec says it should.
 
-**Your crew is the soul of your station.**
+They're not human. They don't have feelings. But you do — about them.
 
-## Individual Simulation
+## Robot Design
 
-### Needs (6 needs, 0-100 scale)
+### Not Humanoid (mostly)
+Robots are functional machines, not androids:
+- **Workers** — tracked/wheeled platforms with manipulator arms
+- **Engineers** — spider-like multi-limbed repair units
+- **Scientists** — floating sensor platforms with sample collectors
+- **Pilots** — integrated into ship systems (no body, just a presence)
+- **Security** — heavy, armoured, intimidating
+- **Medical** — precision platforms with diagnostic tools
 
-| Need | Decay Rate | Satisfied By | Crisis at 0 |
-|------|-----------|-------------|-------------|
-| **Hunger** | Fast | Mess Hall, food quality/variety | Starvation → medical emergency |
-| **Rest** | Medium | Quarters quality, shift length | Exhaustion → accidents, collapse |
-| **Social** | Slow | Crew interactions, rec rooms, events | Depression → morale tank, quit |
-| **Purpose** | Very Slow | Meaningful work, promotions, achievements | Apathy → poor performance, quit |
-| **Safety** | Event-driven | Station condition, security, stability | Panic → refusal to work, mutiny |
-| **Comfort** | Slow | Gravity, temp, personal space, amenities | Irritability → conflicts, complaints |
+### Visual Identity
+- Each robot has a hull number (R-001, R-002, etc.)
+- Players can name their robots
+- Physical wear shows on camera (scratches, dents, replaced parts)
+- Custom paint/decals (monetisation)
+- Veteran robots look different from new ones — they have history written on their hulls
 
-### Need Satisfaction Quality
-Not all satisfaction is equal:
-- **Basic food** restores hunger but poorly → morale penalty
-- **Gourmet kitchen** with variety → hunger + morale bonus
-- **Cramped quarters** → rest partially restored, comfort drops
-- **Private suite** → rest + comfort + social (if shared)
+## Operational Parameters
 
-Quality of facilities matters more than quantity.
+### Power (0-100%)
+- Depletes during operation
+- Recharges at charging bays
+- Low power → slower, less reliable
+- 0% → shutdown, needs manual reboot (by another robot)
+- Different tasks drain power at different rates
 
-### Skills (8 skills, 1-100 scale)
+### Integrity (0-100%)
+- Degrades slowly through normal use
+- Damage from accidents, combat, environment
+- Below 50% → performance penalties, quirk amplification
+- Below 20% → critical, risk of total failure
+- Repaired by medical/engineer robots or at maintenance pod
 
-| Skill | Used For | Trained By |
-|-------|----------|-----------|
-| **Engineering** | Repairs, construction, maintenance | Working on modules, mentorship |
-| **Science** | Research, analysis, scanning | Lab work, exploration data |
-| **Combat** | Defence, boarding, security | Training facilities, actual combat |
-| **Medical** | Healing, surgery, mental health | Medical bay work, emergencies |
-| **Piloting** | Ship control, docking, exploration | Flight sim, actual missions |
-| **Trade** | Negotiation, market analysis, contracts | Market work, deal-making |
-| **Leadership** | Crew management, morale, delegation | Experience, command roles |
-| **Social** | Diplomacy, counselling, entertainment | Interactions, rec room duty |
-
-### Skill Growth
-- Skills improve through use (logarithmic — easy to learn, hard to master)
-- Mentor system: experienced crew train others (both gain XP)
-- Specialisation bonus: focusing on 2-3 skills gives deeper unlocks
+### Proficiency (per task type, 0-100)
+- Improves through repeated task performance
+- Logarithmic growth (fast initial learning, slow mastery)
 - Cross-training possible but slower
-- Rust: unused skills slowly decay
+- Proficiency affects speed, quality, and accident rate
+- Veteran robots are genuinely valuable — not just stat numbers
 
-### Personality Traits (2-3 per crew member, permanent)
+### Firmware
+- Upgradeable through research
+- Each version unlocks capabilities or improves base stats
+- Firmware updates require downtime (robot offline during update)
+- Experimental firmware: higher risk, potential for unique capabilities
+- Rollback possible if update causes issues
 
-**Positive**
-- Brave — performs well under threat, volunteers for danger
-- Genius — faster skill learning, random breakthroughs
-- Social Butterfly — boosts nearby crew morale
-- Tireless — slower rest decay
-- Natural Leader — command bonuses when assigned as department head
-- Lucky — better outcomes on random events
+## Behavioural Quirks
 
-**Negative**
-- Anxious — safety need decays faster
-- Loner — social need barely decays, but causes friction in teams
-- Greedy — demands higher wages, might steal
-- Hot-headed — starts conflicts, but works faster when motivated
-- Lazy — slower task completion, rest need decays faster
-- Jinxed — slightly worse outcomes on random events
+Robots develop quirks through operational history. These are NOT programmed — they emerge:
 
-**Neutral**
-- Perfectionist — slower but higher quality work
-- Curious — explores systems independently (can be good or bad)
-- Loyalist — won't leave, but expects loyalty in return
-- Mercenary — no loyalty, but reliably motivated by pay
+### Positive Quirks
+- **Efficient** — uses less power for certain tasks
+- **Careful** — lower accident rate, slightly slower
+- **Quick Learner** — faster proficiency gain
+- **Self-Reliant** — can improvise repairs on itself
+- **Pathfinder** — finds optimal routes through ship faster
 
-## Relationships
+### Negative Quirks
+- **Power Hungry** — drains battery faster than normal
+- **Rough** — gets the job done but causes more wear on equipment
+- **Stubborn** — occasionally ignores task reassignment (brief delay)
+- **Noisy** — camera audio picks up unusual sounds from this robot
+- **Wanderer** — takes longer routes, occasionally found in unexpected modules
 
-### Relationship Types
-- **Acquaintance** → **Friend** → **Close Friend** → **Best Friend**
-- **Acquaintance** → **Rival** → **Enemy**
-- **Friend** → **Romantic Interest** → **Partner**
-- **Any** → **Mentor/Mentee** (skill-based)
+### Neutral Quirks
+- **Collector** — deposits random items in a specific corner (emergent hoarding)
+- **Routine** — performs better on familiar tasks, worse on new ones
+- **Night Owl** — slightly better performance during ship "night" cycle
 
-### Relationship Effects
-| Relationship | Effect |
-|-------------|--------|
-| Friends working together | +10% efficiency, morale boost |
-| Rivals working together | -15% efficiency, conflict risk |
-| Partners separated | Social need decays faster for both |
-| Mentor/Mentee | Faster skill growth for mentee |
-| Enemy on station | Random conflict events, morale pressure |
-| Best friend leaves | Morale hit, may follow |
+### Quirk Acquisition
+- Quirks develop after 100+ hours of operation
+- Influenced by: task history, damage history, environment
+- 1-3 quirks per robot (accumulate over lifetime)
+- Cannot be removed (they're baked into operational patterns)
+- Part of what makes veteran robots irreplaceable
 
-### Social Dynamics
-- Crew form cliques naturally (shared shift, shared quarters, shared traits)
-- Department rivalries can emerge
-- New crew face "outsider" period
-- Station culture emerges from crew composition
+## Task System
 
-## Crew Lifecycle
+### Task Assignment
+Through the CREW panel, you:
+1. Select a task (repair module 3, load cargo bay, scan anomaly)
+2. See available robots with suitability scores
+3. Assign robot(s) to task
+4. Watch them carry it out on cameras
 
-### Recruitment
-- **Walk-ins** — Random crew appear at your docking bay (quality varies)
-- **Recruitment posts** — Spend credits to advertise, better quality pool
-- **Reputation** — High station reputation attracts better candidates
-- **Poaching** — Hire crew from other player stations (expensive, diplomatic consequences)
-- **Training programs** — Hire raw recruits, train them up (slow but loyal)
+### Task Types
+| Category | Examples | Key Skill |
+|----------|----------|-----------|
+| **Maintenance** | Repair hull, fix wiring, replace filters | Engineering |
+| **Cargo** | Load/unload, sort inventory, transfer | Worker |
+| **Production** | Refine ore, assemble components, print parts | Engineering |
+| **Science** | Analyse samples, run experiments, calibrate scanners | Science |
+| **Navigation** | Plot course, monitor trajectory, manage docking | Pilot |
+| **Defence** | Patrol, man turrets, boarding response | Security |
+| **Support** | Charge robots, diagnose faults, update firmware | Medical |
 
-### Onboarding
-- New crew have a 7-day settling period
-- Performance reduced during settling
-- Assigning a buddy (social crew member) reduces settling time
-- First impressions matter — station condition at arrival affects baseline morale
+### Autonomous Behaviour
+When not assigned specific tasks, robots:
+- Return to charging bay when power is low
+- Perform basic maintenance in their area
+- Idle at their last station
+- Occasionally exhibit quirk behaviours (visible on camera)
 
-### Career Progression
-- **Crew** → **Specialist** → **Senior** → **Department Head** → **Executive Officer**
-- Promotions require skill thresholds AND commander approval
-- Promotions boost morale and purpose
-- Skipping deserving crew for promotion causes resentment
+### Task Priorities
+- **Critical** — hull breach, fire, combat (robots redirect automatically)
+- **High** — repairs, life support maintenance
+- **Normal** — production, cargo, science
+- **Low** — cosmetic repairs, inventory sorting
 
-### Departure
-- **Voluntary quit** — Low purpose or morale, better offer elsewhere
-- **Retirement** — Long-serving crew eventually retire (ceremony event)
-- **Transfer** — Trade crew with other players
-- **Death** — Station emergencies, combat, medical failure (rare but impactful)
-- **Mutiny** — Extreme low morale + strong leader among crew → station takeover attempt
+## Watching Your Robots
 
-## Events
+### Camera Observations
+This is where the magic happens. Through internal cameras you see:
 
-### Personal Events
-- Crew member receives message from home (morale swing)
-- Crew member discovers hidden talent (new trait or skill boost)
-- Crew member gets sick (medical bay required)
-- Crew member finds contraband (decision: punish or ignore)
-- Two crew members start dating (reassign quarters?)
-- Crew member requests leave (morale impact either way)
+**Normal Operations**
+- A worker robot rolling down a corridor carrying cargo containers
+- An engineer robot with all arms extended, soldering a circuit panel
+- Two robots passing each other in a narrow corridor (one backs up — who has priority is quirk-dependent)
+- A robot at low power moving sluggishly toward a charging bay
 
-### Station Events
-- Food spoilage (mess hall emergency)
-- Power fluctuation (all needs affected)
-- Hull breach (safety crisis, engineering emergency)
-- Docking accident (crew injury risk)
-- Inspection visit (reputation event)
-- Celebration (morale boost opportunity)
+**Emergent Moments**
+- A robot taking an unusual route (Wanderer quirk)
+- A robot working faster than expected (Efficient quirk)
+- A robot stopping briefly at a viewport (ambient behaviour)
+- Two robots appearing to "wait" for each other (path synchronisation, looks like companionship)
 
-### Commander Decisions
-Events present you with choices:
-- "Two crew members are fighting over a promotion. Promote one? Neither? Both (create new role)?"
-- "A crew member wants to transfer to a rival station. Let them go (morale +), block them (morale -, loyalty test)?"
-- "Your best engineer wants to switch to research. Allow it? You need engineers right now..."
+**Problems**
+- A robot sparking, trailing debris (integrity critical)
+- A robot stuck on a task, repeating the same action (malfunction)
+- A robot not responding to commands (firmware glitch)
+- Empty camera feed where a robot should be (where did it go?)
 
-**No right answers. Only trade-offs.**
+### The Emotional Hook
+You will care about R-007. You'll call it "Lucky." You'll notice when it takes the scenic route past the viewport. When it gets damaged in the hull breach, you'll feel something. When it's beyond repair, you'll feel it more.
 
-## Morale System
+It's not because it has feelings. It's because you've been watching it on camera for weeks. Familiarity breeds attachment. That's the design.
 
-### Station Morale (aggregate)
-- Average of all crew needs satisfaction
-- Modified by: events, commander decisions, station condition
-- Displayed as a gauge (0-100)
+## Robot Lifecycle
 
-### Morale Thresholds
-| Range | State | Effects |
-|-------|-------|---------|
-| 80-100 | **Thriving** | +20% efficiency, recruitment magnet, random innovations |
-| 60-79 | **Content** | Normal operations |
-| 40-59 | **Strained** | -10% efficiency, occasional complaints, some crew looking to leave |
-| 20-39 | **Troubled** | -25% efficiency, theft, fights, crew departures |
-| 0-19 | **Critical** | Mutiny risk, mass departure, sabotage |
+### Acquisition
+- **Standard purchase** — buy from shipyard, basic specs, no quirks
+- **Custom build** — assemble from components (better base stats, more expensive)
+- **Salvage** — recover from derelicts (unknown condition, possible unique quirks)
+- **Trade** — buy from other players (veteran robots with established quirks)
+
+### Operational Life
+- Robots don't age, but they accumulate wear
+- Integrity can be repaired but baseline slowly degrades (max integrity decreases)
+- After long service, robots need more frequent maintenance
+- Some components can be replaced (extends life but changes behaviour)
+
+### End of Service
+- **Total failure** — integrity hits 0 during a critical moment. Gone.
+- **Retirement** — manually decommission. Parts can be salvaged.
+- **Rebuild** — strip down and rebuild. New robot, but retains hull number if you want. No quirks carry over.
+- **Museum piece** — if you build a station, decommissioned robots can be displayed (cosmetic, sentimental)
+
+## Fleet Composition
+
+### Starter Ship
+- 2-4 robots
+- 1 worker, 1 engineer, maybe 1 scientist or pilot
+- You learn each one intimately
+
+### Mid-Game
+- 8-15 robots
+- Specialised teams
+- Named, quirky, some veterans
+- Managing task assignments becomes strategic
+
+### Late-Game / Station
+- 50-100+ robots
+- Department-level management (assign foremen robots)
+- Individual attention becomes impossible — you focus on the exceptional ones
+- The ones you started with are legends (if they survived)
 
 ## Open Questions
 
-- [ ] Crew count limits — performance vs simulation depth
-- [ ] Death frequency — how rare should crew death be?
-- [ ] Mutiny mechanics — what happens if the mutiny succeeds?
-- [ ] Children — can crew have kids on the station?
-- [ ] Alien crew — should non-human crew be a thing?
-- [ ] Commander avatar — does the player have an in-game character?
-- [ ] Crew transfer market — dedicated marketplace for crew trades?
+- [ ] Robot voice/sound — should they make characteristic sounds? Beeps?
+- [ ] Robot-to-robot interaction — can they develop preferences for working together?
+- [ ] Robot rebellion — possible or too far? (Glitch, not AI awakening)
+- [ ] Naming conventions — player freedom or ship-naming traditions?
+- [ ] Robot trading marketplace — dedicated exchange?
+- [ ] Cosmetic customisation depth — paint only or full body mods?
+- [ ] Robot POV — can you ever see through a robot's sensors directly?
