@@ -35,6 +35,7 @@ The browser isn't running a game. It IS the ship's computer.
 - [Ship Simulation & Engineering](docs/SIMULATION.md) — Power, thermal, propulsion, weapons, components, damage
 - [Robot Crew Systems](docs/CREW.md) — Robot types, quirks, lifecycle
 - [Procedural World & Story Engine](docs/PROCEDURAL.md) — AI-generated content, absurd scenarios, living galaxy
+- [MVP Definition](docs/MVP.md) — Vertical slice, data-driven architecture, prototype milestones
 
 ## The Boot Sequence
 
