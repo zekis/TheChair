@@ -32,6 +32,7 @@ The browser isn't running a game. It IS the ship's computer.
 - [Camera Compositing Engine](docs/CAMERA-ENGINE.md) — Layered scene rendering, the visual heart of the game
 - [Art Direction](docs/ART.md) — Visual identity, OS design, camera aesthetics
 - [Economy Design](docs/ECONOMY.md) — Markets, trade, station economics
+- [Ship Simulation & Engineering](docs/SIMULATION.md) — Power, thermal, propulsion, weapons, components, damage
 - [Robot Crew Systems](docs/CREW.md) — Robot types, quirks, lifecycle
 - [Procedural World & Story Engine](docs/PROCEDURAL.md) — AI-generated content, absurd scenarios, living galaxy
 
